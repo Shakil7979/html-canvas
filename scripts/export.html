@@ -1,0 +1,77 @@
+﻿<!doctype html><meta charset="utf-8"><title>Character export builder</title>
+<script src="../js/art.js"></script><script src="../js/rig.js"></script>
+<script src="../js/main.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const result = {};
+  function assert(value, message) {
+    if (!value) throw new Error(message);
+  }
+  try {
+    const identical = (a,b) => Math.abs(a-b)<1e-7;
+    for (const view of ['front','side']) {
+      const rig = new CharacterRig(view);
+      assert(rig.byId.size===rig.parts.length,'Duplicate part ID');
+      const bind = rig.serialize();
+      for (const part of bind.parts) {
+        assert(part.parent ? rig.byId.has(part.parent) : part.id==='root','Invalid parent');
+        assert(part.worldTransform.every((item,i) => identical(item,[1,0,0,1,0,0][i])),'Nonidentity bind');
+      }
+      const canvas = rig.png();
+      const pixelData = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+      let left=canvas.width,right=-1,top=canvas.height,bottom=-1;
+      for (let y=0;y<canvas.height;y++) for (let x=0;x<canvas.width;x++) {
+        if (!pixelData[(y*canvas.width+x)*4+3]) continue;
+        left=Math.min(left,x); right=Math.max(right,x); top=Math.min(top,y); bottom=Math.max(bottom,y);
+      }
+      assert(left>0 && right<canvas.width-1 && top>0 && bottom<canvas.height-1 &&
+        bottom-top>2100,'Bind pose is clipped or incomplete: '+[left,top,right,bottom]);
+      result[view+'.png'] = canvas.toDataURL().split(',')[1];
+      result[view+'.rig.json'] = bind;
+      for (const part of bind.parts.filter(item => item.artwork)) {
+        result[part.artwork] = rig.png(part.id).toDataURL().split(',')[1];
+      }
+      for (const id of ['right_shoulder','left_forearm','right_upper_leg','left_lower_leg','head']) {
+        const part = rig.byId.get(id);
+        const point = new DOMPoint(part.pivot.x,part.pivot.y);
+        const before = rig.matrices().get(id).transformPoint(point);
+        part.rotation=32;
+        const moved = rig.matrices();
+        const after = moved.get(id).transformPoint(point);
+        assert(identical(before.x,after.x)&&identical(before.y,after.y),'Pivot drift: '+id);
+        const child = rig.parts.find(item => item.parent===id);
+        assert(moved.get(child.id).b!==0,'Child did not inherit pose: '+child.id);
+        rig.reset();
+      }
+    }
+    assert(window.smokeTestControls(),'Preview interaction failed');
+    document.getElementById('result').textContent = JSON.stringify(result);
+  } catch (error) {
+    document.getElementById('result').textContent = JSON.stringify({error:String(error)});
+  }
+});
+</script>
+<body>
+<button data-view="front"></button><button data-view="side"></button>
+<button id="reset"></button><button id="png"></button><button id="json"></button>
+<input type="checkbox" id="joints"><input type="checkbox" id="bones">
+<canvas id="character" width="1000" height="1600"></canvas>
+<div id="view-label"></div><div id="tree"></div><div id="part"></div><div id="angle"></div><div id="pivot"></div>
+<input id="rotation" type="range" min="-180" max="180">
+<pre id="result"></pre>
+<script>
+window.smokeTestControls = () => {
+  const $ = selector => document.querySelector(selector);
+  $('[data-view=side]').click();
+  $('[data-id=right_forearm]').click();
+  $('#rotation').value = 30;
+  $('#rotation').dispatchEvent(new Event('input'));
+  if ($('#angle').textContent!=='30°' || $('#view-label').textContent!=='Side profile') return false;
+  $('input[aria-label="Show Right Forearm"]').click();
+  $('#joints').click();
+  $('#bones').click();
+  $('#reset').click();
+  return $('#angle').textContent==='0°' && $('input[aria-label="Show Right Forearm"]').checked;
+};
+</script>
+</body>

@@ -1,0 +1,31 @@
+{
+  "character": "Goku",
+  "costume": "Orange gi with blue undershirt, sash, wraps and boots",
+  "defaultPose": "Static standing",
+  "views": [
+    "front",
+    "side"
+  ],
+  "profileFacing": "screen left",
+  "designSize": {
+    "width": 500,
+    "height": 800
+  },
+  "pngSize": {
+    "width": 1500,
+    "height": 2400
+  },
+  "alpha": "Transparent",
+  "rigFiles": [
+    "front.rig.json",
+    "side.rig.json"
+  ],
+  "images": [
+    "front.png",
+    "side.png"
+  ],
+  "layerFolder": "layers",
+  "coordinateUnits": "Design pixels",
+  "rotationUnits": "Clockwise degrees",
+  "animationSkillCompatibility": "Unverified"
+}

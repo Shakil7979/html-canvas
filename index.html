@@ -1,0 +1,29 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goku · Character Rig</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="js/art.js"></script>
+<script defer src="js/rig.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+<header><div class="identity"><span class="mark" aria-hidden="true">悟</span><div><h1>Goku</h1><p>Character rig</p></div></div><div class="exports"><button id="png">Pose PNG</button><button id="json">Rig JSON</button><a href="exports/metadata.json" download>Metadata</a><a href="exports/goku-exports.zip" download>Export pack</a></div></header>
+<main>
+<section class="stage" aria-label="Character preview">
+<div class="toolbar"><div class="views" aria-label="View"><button data-view="front" aria-pressed="true">Front</button><button data-view="side" aria-pressed="false">Side profile</button></div>
+<div class="overlays"><label><input type="checkbox" id="joints"> Pivots</label><label><input type="checkbox" id="bones"> Skeleton</label></div></div>
+<div class="viewport"><canvas id="character" width="1000" height="1600" aria-label="Full-body illustration of Goku"></canvas></div>
+<footer><span id="view-label">Front view</span><span>PNG · 1500 × 2400</span></footer>
+</section>
+<aside aria-labelledby="rig-title">
+<div class="panel-heading"><h2 id="rig-title">Rig hierarchy</h2><button id="reset">Reset pose</button></div>
+<div class="inspector"><label for="rotation">Rotation <strong id="part"></strong></label><output id="angle" for="rotation">0°</output><input id="rotation" type="range" min="-180" max="180" value="0"><small id="pivot"></small></div>
+<div class="tree-heading"><span>Part</span><span>Visible</span></div>
+<ul id="tree" aria-label="Rig parts"></ul>
+</aside>
+</main>
+</body>
+</html>
