@@ -24,10 +24,10 @@ try {
   }
   const metadata = {
     character:'Goku',costume:'Orange gi with blue undershirt, sash, wraps and boots',
-    defaultPose:'Static standing',views:['front','side'],profileFacing:'screen left',
+    defaultPose:'Static standing',views:['front','left','back','right'],legacyView:'side is an alias for left',
     designSize:{width:500,height:800},pngSize:{width:1500,height:2400},
-    alpha:'Transparent',rigFiles:['front.rig.json','side.rig.json'],
-    images:['front.png','side.png'],layerFolder:'layers',
+    alpha:'Transparent',rigFiles:['front.rig.json','left.rig.json','back.rig.json','right.rig.json'],
+    images:['front.png','left.png','back.png','right.png'],layerFolder:'layers',
     coordinateUnits:'Design pixels',rotationUnits:'Clockwise degrees',
     animationSkillCompatibility:'Unverified'
   };
@@ -38,7 +38,8 @@ try {
     if (bytes.toString('hex',0,8)!=='89504e470d0a1a0a' || bytes.readUInt32BE(16)!==1500 ||
         bytes.readUInt32BE(20)!==2400 || bytes[25]!==6) throw new Error('Invalid RGBA PNG: '+name);
   }
-  console.log('Verified preview controls, both poses, joint transforms and '+pngs.length+' transparent PNG files.');
+  console.log('Verified preview controls, all views, joint transforms and '+pngs.length+' transparent PNG files.');
 } finally {
   rmSync(profile,{recursive:true,force:true,maxRetries:5});
 }
+

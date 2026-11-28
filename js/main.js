@@ -1,6 +1,7 @@
 ﻿(function () {
   const get = id => document.getElementById(id);
-  const rigs = {front:new CharacterRig('front'),side:new CharacterRig('side')};
+  const directions = ['front','left','back','right'];
+  const rigs = Object.fromEntries(directions.map(name => [name,new CharacterRig(name)]));
   let view = 'front';
   let selected = 'root';
   const current = () => rigs[view];
@@ -49,15 +50,39 @@
     inspect();
   }
 
-  document.querySelectorAll('[data-view]').forEach(button => {
-    button.onclick = () => {
-      view = button.dataset.view;
-      document.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed',String(item===button)));
-      get('view-label').textContent = view==='front'?'Front view':'Side profile';
-      makeTree();
-    };
+  const buttons = [...document.querySelectorAll('[data-view]')];
+  function selectView(name) {
+    if (view === name) return;
+    view = name;
+    buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.view===name)));
+    get('view-label').textContent = title(name)+' view';
+    makeTree();
+  }
+  buttons.forEach(button => {
+    button.onclick = () => selectView(button.dataset.view);
   });
-  get('rotation').oninput = event => {
+
+  const canvas = get('character');
+  let drag;
+  canvas.onpointerdown = event => {
+    if (drag || !event.isPrimary || event.button !== 0) return;
+    drag = {id:event.pointerId,x:event.clientX};
+    canvas.setPointerCapture(event.pointerId);
+  };
+  canvas.onpointermove = event => {
+    if (drag?.id !== event.pointerId) return;
+    const step = Math.max(38,canvas.getBoundingClientRect().width / 5);
+    const turns = Math.trunc((event.clientX-drag.x)/step);
+    if (!turns) return;
+    drag.x += turns*step;
+    const count = directions.length;
+    const index = directions.indexOf(view);
+    selectView(directions[((index-turns)%count+count)%count]);
+  };
+  canvas.onlostpointercapture = event => {
+    if (drag?.id === event.pointerId) drag = null;
+  };
+    get('rotation').oninput = event => {
     current().byId.get(selected).rotation = Number(event.target.value);
     inspect();
   };
@@ -85,4 +110,5 @@
   ));
   makeTree();
 })();
+
 

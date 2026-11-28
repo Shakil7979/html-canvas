@@ -10,13 +10,13 @@
 <script defer src="js/main.js"></script>
 </head>
 <body>
-<header><div class="identity"><span class="mark" aria-hidden="true">悟</span><div><h1>Goku</h1><p>Character rig</p></div></div><div class="exports"><button id="png">Pose PNG</button><button id="json">Rig JSON</button><a href="exports/metadata.json" download>Metadata</a><a href="exports/goku-exports.zip" download>Export pack</a></div></header>
+<header><div class="identity"><span class="mark" aria-hidden="true">G</span><div><h1>Goku</h1><p>Character rig</p></div></div><div class="exports"><button id="png">Pose PNG</button><button id="json">Rig JSON</button><a href="exports/metadata.json" download>Metadata</a><a href="exports/goku-exports.zip" download>Export pack</a></div></header>
 <main>
 <section class="stage" aria-label="Character preview">
-<div class="toolbar"><div class="views" aria-label="View"><button data-view="front" aria-pressed="true">Front</button><button data-view="side" aria-pressed="false">Side profile</button></div>
+<div class="toolbar"><div class="views" aria-label="View"><button data-view="front" aria-pressed="true">Front</button><button data-view="left" aria-pressed="false">Left</button><button data-view="back" aria-pressed="false">Back</button><button data-view="right" aria-pressed="false">Right</button></div>
 <div class="overlays"><label><input type="checkbox" id="joints"> Pivots</label><label><input type="checkbox" id="bones"> Skeleton</label></div></div>
 <div class="viewport"><canvas id="character" width="1000" height="1600" aria-label="Full-body illustration of Goku"></canvas></div>
-<footer><span id="view-label">Front view</span><span>PNG · 1500 × 2400</span></footer>
+<footer><span><span id="view-label" aria-live="polite">Front view</span> · Drag to turn</span><span>PNG · 1500 × 2400</span></footer>
 </section>
 <aside aria-labelledby="rig-title">
 <div class="panel-heading"><h2 id="rig-title">Rig hierarchy</h2><button id="reset">Reset pose</button></div>
@@ -27,3 +27,5 @@
 </main>
 </body>
 </html>
+
+

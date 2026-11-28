@@ -9,7 +9,7 @@ addEventListener('DOMContentLoaded', () => {
   }
   try {
     const identical = (a,b) => Math.abs(a-b)<1e-7;
-    for (const view of ['front','side']) {
+    for (const view of ['front','left','back','right','side']) {
       const rig = new CharacterRig(view);
       assert(rig.byId.size===rig.parts.length,'Duplicate part ID');
       const bind = rig.serialize();
@@ -52,7 +52,7 @@ addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <body>
-<button data-view="front"></button><button data-view="side"></button>
+<button data-view="front"></button><button data-view="left"></button><button data-view="back"></button><button data-view="right"></button>
 <button id="reset"></button><button id="png"></button><button id="json"></button>
 <input type="checkbox" id="joints"><input type="checkbox" id="bones">
 <canvas id="character" width="1000" height="1600"></canvas>
@@ -62,11 +62,11 @@ addEventListener('DOMContentLoaded', () => {
 <script>
 window.smokeTestControls = () => {
   const $ = selector => document.querySelector(selector);
-  $('[data-view=side]').click();
+  $('[data-view=left]').click();
   $('[data-id=right_forearm]').click();
   $('#rotation').value = 30;
   $('#rotation').dispatchEvent(new Event('input'));
-  if ($('#angle').textContent!=='30°' || $('#view-label').textContent!=='Side profile') return false;
+  if ($('#angle').textContent!=='30°' || $('#view-label').textContent!=='Left view') return false;
   $('input[aria-label="Show Right Forearm"]').click();
   $('#joints').click();
   $('#bones').click();
@@ -75,3 +75,4 @@ window.smokeTestControls = () => {
 };
 </script>
 </body>
+

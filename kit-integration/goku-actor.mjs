@@ -1,10 +1,8 @@
 ﻿import './js/art.js';
 import './js/rig.js';
 
-const views = {
-  front: new window.CharacterRig('front'),
-  side: new window.CharacterRig('side')
-};
+const views = Object.fromEntries(Object.keys(window.characterArt)
+  .map(view => [view,new window.CharacterRig(view)]));
 
 // Ricks Clips supplies a Pen for WebGL and {g} for the Blender exporter.
 export function gokuActor({
@@ -36,4 +34,5 @@ export function gokuActor({
     }
   };
 }
+
 

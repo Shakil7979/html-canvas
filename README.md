@@ -1,18 +1,18 @@
 ﻿# Goku character rig
 
-Open `index.html` in a current Chrome, Edge, Firefox or Safari browser. The project uses HTML5 Canvas and runs locally with no dependencies or server. The front and left-facing side profile load in a static standing pose. Each view keeps its own pose while you switch between views.
+Open `index.html` in a current Chrome, Edge, Firefox or Safari browser. The project uses HTML5 Canvas and runs locally with no dependencies or server. The front, left, back and right directions use static standing poses. Choose a direction with the buttons or drag horizontally over the character with a mouse or finger. Dragging advances through four 90-degree views. Each view keeps its own pose while you switch between views.
 
 Select a part in **Rig hierarchy** and drag **Rotation** to test its joint. **Pivots** shows bind points after transformation, and **Skeleton** draws parent-child links. The visibility checkbox affects just the selected drawing layer. **Reset pose** restores the active view's transforms and visibility. For the clearest results, use small to moderate rotations. Extreme angles can expose seams or cross other layers because the artwork uses rigid cutout pieces with fixed drawing order.
 
 ## Exports
 
-- `exports/front.png` and `exports/side.png` are 1500 × 2400 transparent rest-pose images.
-- `exports/layers/front/` and `exports/layers/side/` contain one transparent PNG per painted rig node, aligned to the same 1500 × 2400 artboard. Structural nodes have no PNG.
-- `exports/front.rig.json` and `exports/side.rig.json` describe the bind pose and reference layers relative to their own location. `exports/metadata.json` identifies the character, views, dimensions and units.
+- `exports/front.png`, `exports/left.png`, `exports/back.png` and `exports/right.png` are 1500 × 2400 transparent rest-pose images.
+- The four direction folders in `exports/layers/` contain one transparent PNG per painted rig node, aligned to the same 1500 × 2400 artboard. Structural nodes have no PNG.
+- The four direction-specific `*.rig.json` files describe the bind pose and reference layers relative to their own location. `exports/metadata.json` identifies the character, views, dimensions and units.
 - **Pose PNG** exports the active view with the current rotation and visibility settings. Rig overlays stay out of the PNG. **Rig JSON** exports the active view's current transforms. Save it alongside the matching `layers` directory when importing it into another tool.
 - **Export pack** downloads the rest-pose images, layers and JSON files together.
 
-Both views share stable part IDs. Left and right refer to the character's anatomy. In profile the right side is nearest the viewer. The complete artwork is authored in `js/art.js` using vector path commands rendered through Canvas `Path2D`.
+The four views share stable part IDs. View labels follow the direction the character faces on screen. Part IDs refer to the character's anatomy. The side adapter and export alias remains available for existing integrations and matches left. The complete artwork is authored in `js/art.js` using vector path commands rendered through Canvas `Path2D`.
 
 ## Rig format
 
@@ -22,7 +22,7 @@ The design artboard is 500 × 800 units and starts at its top-left. Rotation is 
 
 ```powershell
 node scripts/export.mjs 'C:/Program Files/Google/Chrome/Application/chrome.exe'
-tar -a -c -f exports/goku-exports.zip -C exports front.png side.png front.rig.json side.rig.json metadata.json layers
+tar -a -c -f exports/goku-exports.zip -C exports front.png left.png back.png right.png side.png front.rig.json left.rig.json back.rig.json right.rig.json side.rig.json metadata.json layers
 ```
 
 ## Client animation skill
@@ -40,10 +40,11 @@ In a kit project, copy `kit-integration/goku-actor.mjs` to the directory that co
 import {gokuActor} from './goku-actor.mjs';
 
 const front = gokuActor({x: 0, y: 0, z: 0});
-const side = gokuActor({view: 'side', x: 1, y: 0, z: 0});
-const posed = gokuActor({view: 'side', rotations: {right_forearm: 25}});
+const back = gokuActor({view: 'back', x: 1, y: 0, z: 0});
+const posed = gokuActor({view: 'left', rotations: {right_forearm: 25}});
 ```
 
 Use the IDs from the rig JSON for `rotations` and `hidden`. The adapter generates the kit's actor cache key from the actor ID, view, rotations and layer visibility. The included `kit-integration/fixture-story.mjs` illustrates the callback contract for the kit's card exporter. The transparent PNGs and hierarchy JSON remain available as standalone assets.
+
 
 

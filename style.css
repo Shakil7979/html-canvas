@@ -34,3 +34,4 @@ aside{display:flex;flex-direction:column;min-height:0}
 #tree button[aria-current=true]{background:#3a2721;color:#ffc295}
 #tree input{margin-right:14px}
 @media(max-width:720px){header{height:auto;padding:12px 16px;flex-wrap:wrap}.exports{flex-wrap:wrap}main{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}canvas{height:60vh}#tree{max-height:360px}}
+canvas{cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}.views{flex-wrap:wrap}

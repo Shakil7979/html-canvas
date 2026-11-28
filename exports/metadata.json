@@ -4,9 +4,11 @@
   "defaultPose": "Static standing",
   "views": [
     "front",
-    "side"
+    "left",
+    "back",
+    "right"
   ],
-  "profileFacing": "screen left",
+  "legacyView": "side is an alias for left",
   "designSize": {
     "width": 500,
     "height": 800
@@ -18,11 +20,15 @@
   "alpha": "Transparent",
   "rigFiles": [
     "front.rig.json",
-    "side.rig.json"
+    "left.rig.json",
+    "back.rig.json",
+    "right.rig.json"
   ],
   "images": [
     "front.png",
-    "side.png"
+    "left.png",
+    "back.png",
+    "right.png"
   ],
   "layerFolder": "layers",
   "coordinateUnits": "Design pixels",
